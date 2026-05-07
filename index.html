@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Search</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    p{
+      color: #666;
+      margin-top: -10px;
+    }
+    input {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .buttons{
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      background-color: black;
+      color: white;
+      border: 1px solid;
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .info {
+      margin-top: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Quick Search</h2>
+  <p>search without distractions!</p>
+  <input type="text" id="commandInput" placeholder="search anything">
+  <div class="buttons">
+  <button onclick="googleSearch()">Google</button>
+  <button onclick="youtubeSearch()">YouTube</button>
+  <button onclick="instagramSearch()">Instagram</button>
+  <button onclick="chatgptSearch()">ChatGPT</button>
+  <button onclick="claudeSearch()">Claude</button>
+  <button onclick="perplexitySearch()">Perplexity</button>
+  </div>
+
+
+  <script>
+    function googleSearch() {
+      const query = document.getElementById("commandInput").value.trim().toLowerCase();
+      if (query) {
+        const url = `https://www.google.com/search?q=${query}`;
+        window.open(url, "_blank");
+      } else {
+        alert("Please enter a search query.");
+      }
+    }
+
+    function youtubeSearch() {
+      const query = document.getElementById("commandInput").value.trim().toLowerCase();
+      if (query) {
+        const url = `https://www.youtube.com/results?search_query=${query}`;
+        window.open(url, "_blank");
+      } else {
+        alert("Please enter a search query.");
+      }
+    } 
+
+    function chatgptSearch() {
+      const query = document.getElementById("commandInput").value.trim().toLowerCase();
+      if (query) {
+        const url = `https://chat.openai.com/?q=${query}`;
+        window.open(url, "_blank");
+      } else {
+        alert("Please enter a search query.");
+      }
+    }
+
+    function claudeSearch() {
+      const query = document.getElementById("commandInput").value.trim().toLowerCase();
+      if (query) {
+        const url = `https://claude.ai/new?q=${query}`;
+        window.open(url, "_blank");
+      } else {
+        alert("Please enter a search query.");
+      }
+    }
+
+    function instagramSearch() {
+      const query = document.getElementById("commandInput").value.trim().toLowerCase();
+      if (query) {
+        const url = `https://www.instagram.com/explore/tags/${query}/`;
+        window.open(url, "_blank");
+      } else {
+        alert("Please enter a search query.");
+      }
+    }
+
+    function perplexitySearch() {
+      const query = document.getElementById("commandInput").value.trim().toLowerCase();
+      if (query) {
+        const url = `https://www.perplexity.ai/search?q=${query}`;
+        window.open(url, "_blank");
+      } else {
+        alert("Please enter a search query.");
+      }
+    }
+  </script>
+
+</body>
+</html>
